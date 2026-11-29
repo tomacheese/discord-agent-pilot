@@ -189,8 +189,8 @@ importers:
         specifier: 13.2.0
         version: 13.2.0
       claude-code-jsonl-parser:
-        specifier: 0.1.3
-        version: 0.1.3
+        specifier: 0.1.4
+        version: 0.1.4
       discord.js:
         specifier: 14.28.1
         version: 14.28.1
@@ -930,8 +930,8 @@ packages:
     resolution: {integrity: sha512-77PSwercCZU2Fc4sX94eF8k8Pxte6JAwL4/ICZLFjJLqegs7kCuAsqqj/70NQF6TvDpgFjkubQB2FW2ZZddvQg==}
     engines: {node: '>=8'}
 
-  claude-code-jsonl-parser@0.1.3:
-    resolution: {integrity: sha512-Q/LgPTcUwATSTESqMyNPO+8KWZ86FhHAFZgJZKdGHcidJrychGHcY2MYJozgBd7l8RtZOpuLSfL7bQtiR54CGg==}
+  claude-code-jsonl-parser@0.1.4:
+    resolution: {integrity: sha512-EsPGoUAkhRF6vzYcAx5r/rj7yvUiqiTnErQy/IwfM/UsVn28X5rsJMS/6r9Jm4u7n/yFjEiAQQsEhpX6A8n4MA==}
 
   concat-map@0.0.1:
     resolution: {integrity: sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==}
@@ -2788,7 +2788,7 @@ snapshots:
 
   ci-info@4.4.0: {}
 
-  claude-code-jsonl-parser@0.1.3: {}
+  claude-code-jsonl-parser@0.1.4: {}
 
   concat-map@0.0.1: {}
 
