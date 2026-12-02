@@ -1,5 +1,7 @@
 # syntax=docker/dockerfile:1
 
+FROM ghcr.io/pnpm/pnpm:12.24.0-alpine AS pnpm
+
 # ===== Stage 1: builder =====
 FROM node:26-alpine AS builder
 
@@ -9,7 +11,8 @@ RUN apk add --no-cache python3 make g++
 
 WORKDIR /app
 
-RUN npm install --global corepack@0.36.0 && corepack enable
+COPY --from=pnpm /opt/pnpm /opt/pnpm
+RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 RUN pnpm install --frozen-lockfile
