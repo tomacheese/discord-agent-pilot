@@ -17,13 +17,14 @@ function makeProc(
   const directory = path.join(procRoot, pid)
   mkdirSync(directory, { recursive: true })
   writeFileSync(path.join(directory, 'comm'), `${comm}\n`)
-  if (children.length > 0) {
-    mkdirSync(path.join(directory, 'task', pid), { recursive: true })
-    writeFileSync(
-      path.join(directory, 'task', pid, 'children'),
-      `${children.join(' ')} \n`
-    )
+  if (children.length === 0) {
+    return
   }
+  mkdirSync(path.join(directory, 'task', pid), { recursive: true })
+  writeFileSync(
+    path.join(directory, 'task', pid, 'children'),
+    `${children.join(' ')} \n`
+  )
 }
 
 describe('findClaudeProcessPid', () => {

@@ -77,9 +77,9 @@ function buildFakeStat(startTicks: number): string {
  */
 async function writeFakeProcessStart(
   procRoot: string,
-  pid: string,
   processStartMs: number
 ): Promise<void> {
+  const pid = '100'
   await mkdir(path.join(procRoot, pid), { recursive: true })
   const bootEpochSeconds = Math.floor(processStartMs / 1000)
   const ticks = Math.round((processStartMs - bootEpochSeconds * 1000) / 10)
@@ -111,7 +111,8 @@ describe('resolveSessionId', () => {
     await rm(temporaryRoot, { recursive: true, force: true })
   })
 
-  async function writeMarker(pid: string, sessionId: string): Promise<void> {
+  async function writeMarker(sessionId: string): Promise<void> {
+    const pid = '100'
     const sessionsDirectory = path.join(containerConfigDirectory, 'sessions')
     await mkdir(sessionsDirectory, { recursive: true })
     await writeFile(
@@ -122,8 +123,7 @@ describe('resolveSessionId', () => {
 
   async function writeJsonlFile(
     projectDirectoryName: string,
-    sessionId: string,
-    birthtimeSourceContent = ''
+    sessionId: string
   ): Promise<string> {
     const directory = path.join(
       containerConfigDirectory,
@@ -132,7 +132,7 @@ describe('resolveSessionId', () => {
     )
     await mkdir(directory, { recursive: true })
     const filePath = path.join(directory, `${sessionId}.jsonl`)
-    await writeFile(filePath, birthtimeSourceContent)
+    await writeFile(filePath, '')
     return filePath
   }
 
@@ -201,7 +201,7 @@ describe('resolveSessionId', () => {
   })
 
   it('resolves a marker sessionId via a global filename search when it lives outside the cwd-derived directory', async () => {
-    await writeMarker('100', 'session-from-marker')
+    await writeMarker('session-from-marker')
     const jsonlPath = await writeJsonlFile(
       '-mnt-ssd-repos-other-project',
       'session-from-marker'
@@ -223,7 +223,7 @@ describe('resolveSessionId', () => {
   })
 
   it('returns unresolved when the marker sessionId has no matching jsonl anywhere', async () => {
-    await writeMarker('100', 'session-nowhere')
+    await writeMarker('session-nowhere')
 
     const result = await resolveSessionId(
       procRoot,
@@ -237,7 +237,7 @@ describe('resolveSessionId', () => {
   })
 
   it('rejects a marker sessionId containing a path separator', async () => {
-    await writeMarker('100', '../evil')
+    await writeMarker('../evil')
 
     await expect(
       resolveSessionId(
@@ -275,7 +275,7 @@ describe('resolveSessionId', () => {
     await writeFile(closePath, '')
 
     const closeStats = await stat(closePath)
-    await writeFakeProcessStart(procRoot, '100', closeStats.birthtimeMs)
+    await writeFakeProcessStart(procRoot, closeStats.birthtimeMs)
 
     const result = await resolveSessionId(
       procRoot,
@@ -300,7 +300,7 @@ describe('resolveSessionId', () => {
     // their real birthtimes naturally land within a few ms of each other —
     // well inside the generous threshold below.
     const statsA = await stat(pathA)
-    await writeFakeProcessStart(procRoot, '100', statsA.birthtimeMs)
+    await writeFakeProcessStart(procRoot, statsA.birthtimeMs)
 
     const result = await resolveSessionId(
       procRoot,
@@ -342,7 +342,7 @@ describe('resolveSessionId', () => {
     const pathB = await writeJsonlFile(directoryName, 'session-b')
 
     const statsA = await stat(pathA)
-    await writeFakeProcessStart(procRoot, '100', statsA.birthtimeMs)
+    await writeFakeProcessStart(procRoot, statsA.birthtimeMs)
 
     const result = await resolveSessionId(
       procRoot,
@@ -376,7 +376,7 @@ describe('resolveSessionId', () => {
     )
 
     const firstStats = await stat(paths[0])
-    await writeFakeProcessStart(procRoot, '100', firstStats.birthtimeMs)
+    await writeFakeProcessStart(procRoot, firstStats.birthtimeMs)
 
     const result = await resolveSessionId(
       procRoot,

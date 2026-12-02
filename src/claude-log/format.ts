@@ -221,12 +221,13 @@ export function formatAssistantEntry(
 function extractToolResultText(
   content: string | ToolResultContentBlock[]
 ): string {
-  if (typeof content === 'string') return content
-  return content
-    .map((block) =>
-      block._kind !== 'unknown' && block.type === 'text' ? block.text : ''
-    )
-    .join('')
+  return typeof content === 'string'
+    ? content
+    : content
+        .map((block) =>
+          block._kind !== 'unknown' && block.type === 'text' ? block.text : ''
+        )
+        .join('')
 }
 
 /**

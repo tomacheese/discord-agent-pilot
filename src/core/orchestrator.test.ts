@@ -498,11 +498,10 @@ describe('runDetectionCycle', () => {
       Promise.resolve(rootPid === '100' ? '300' : '301')
     )
     vi.mocked(readProcessEnviron).mockImplementation((_procRoot, pid) =>
-      Promise.resolve(
-        pid === '300'
-          ? { CLAUDE_CONFIG_DIR: '/home/user/.claude' }
-          : { CLAUDE_CONFIG_DIR: '/home/other/.claude-work' }
-      )
+      Promise.resolve({
+        CLAUDE_CONFIG_DIR:
+          pid === '300' ? '/home/user/.claude' : '/home/other/.claude-work',
+      })
     )
     vi.mocked(resolveContainerConfigDirectory).mockImplementation(
       (_config, hostConfigDirectory) => {
