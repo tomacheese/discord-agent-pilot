@@ -22,7 +22,7 @@
   "devDependencies": {
     "@book000/eslint-config": "1.17.18",
     "@types/better-sqlite3": "9.6.0",
-    "@types/node": "24.19.4",
+    "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.16.0",
     "fauxcord": "github:tomacheese/fauxcord#3478a19a936b07348a5eebb81874c26b8c2dc090",
