@@ -340,8 +340,9 @@ export async function resolveSessionId(
       marker.sessionId,
       projectDirectory
     )
-    if (jsonlPath === undefined) return { kind: 'unresolved' }
-    return { kind: 'resolved', sessionId: marker.sessionId, jsonlPath }
+    return jsonlPath === undefined
+      ? { kind: 'unresolved' }
+      : { kind: 'resolved', sessionId: marker.sessionId, jsonlPath }
   }
 
   const cwdFiles = await readdirIfExists(projectDirectory)

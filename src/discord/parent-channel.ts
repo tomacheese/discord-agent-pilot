@@ -38,8 +38,7 @@ export function createParentChannel(
   channel: ForumChannel | TextChannel,
   type: 'forum' | 'text'
 ): ParentChannel {
-  if (type === 'forum') {
-    return new ForumParentChannel(channel as ForumChannel)
-  }
-  return new TextParentChannel(channel as TextChannel)
+  return type === 'forum'
+    ? new ForumParentChannel(channel as ForumChannel)
+    : new TextParentChannel(channel as TextChannel)
 }

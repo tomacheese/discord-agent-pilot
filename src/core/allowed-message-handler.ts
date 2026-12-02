@@ -27,8 +27,7 @@ export function handleAllowedMessage(
 ): void {
   const { db } = inputDeliveryDependencies
   const session = findSessionByThreadId(db, threadId)
-  if (!session || session.status === 'closed') return
-  if (content.trim() === '') return
+  if (!session || session.status === 'closed' || content.trim() === '') return
 
   const inputQueueId = insertPendingInput(db, session.id, 'discord', content)
   console.info(

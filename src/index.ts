@@ -65,7 +65,6 @@ async function main(): Promise<void> {
     // deployment can choose either without the other silently overriding it.
     // The executor callback itself cannot be async, so a rejected login
     // promise is routed to `reject` via `.catch` instead of `await`.
-    // eslint-disable-next-line unicorn/prefer-await
     client.login(config.discordToken ?? process.env.DISCORD_TOKEN).catch(reject)
   })
 
@@ -102,7 +101,6 @@ async function main(): Promise<void> {
   const logSyncDependencies: LogSyncDependencies = {
     db: database,
     getThread: async (threadId) => {
-      // eslint-disable-next-line unicorn/prefer-await
       const channel = await client.channels.fetch(threadId).catch(() => null)
       if (
         !channel ||
@@ -136,7 +134,6 @@ async function main(): Promise<void> {
   setInterval(() => {
     if (isLogSyncCycleInProgress) return
     isLogSyncCycleInProgress = true
-    // eslint-disable-next-line no-void
     void runLogSyncCycle(logSyncDependencies)
       .catch((error: unknown) => {
         console.error('Log sync cycle failed:', error)
@@ -157,7 +154,6 @@ async function main(): Promise<void> {
   setInterval(() => {
     if (isCycleInProgress) return
     isCycleInProgress = true
-    // eslint-disable-next-line no-void
     void runDetectionCycle(dependencies, config)
       .catch((error: unknown) => {
         console.error('Detection cycle failed:', error)
@@ -178,7 +174,6 @@ async function main(): Promise<void> {
   }
 }
 
-// eslint-disable-next-line no-void
 void main().catch((error: unknown) => {
   console.error('Fatal error while starting the orchestrator:', error)
   // eslint-disable-next-line unicorn/no-process-exit

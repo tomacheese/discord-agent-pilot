@@ -15,12 +15,11 @@ export async function isSessionProcessAlive(
   procRoot: string,
   session: SessionRow
 ): Promise<boolean> {
-  if (session.claudePid !== '') {
-    return isClaudeProcessIdentityAlive(
-      procRoot,
-      session.claudePid,
-      session.claudeStartTicks
-    )
-  }
-  return Boolean(await findClaudeProcessPid(procRoot, session.tmuxPanePid))
+  return session.claudePid === ''
+    ? Boolean(await findClaudeProcessPid(procRoot, session.tmuxPanePid))
+    : isClaudeProcessIdentityAlive(
+        procRoot,
+        session.claudePid,
+        session.claudeStartTicks
+      )
 }

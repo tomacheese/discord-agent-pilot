@@ -128,7 +128,6 @@ export function triggerInputDelivery(
     }
   }
 
-  // eslint-disable-next-line no-void
   void loop().finally(() => {
     inProgress.delete(sessionId)
   })

@@ -49,14 +49,14 @@ function makeSession(overrides: Partial<SessionRow> = {}): SessionRow {
 }
 
 /** Returns the `EntryBase` fields required by the library's `assistant`/`user` guards, for spreading into test JSONL fixtures. */
-function makeEntryBase(sessionId = 'session-1'): Record<string, unknown> {
+function makeEntryBase(): Record<string, unknown> {
   return {
     cwd: '/cwd',
     entrypoint: 'cli',
     gitBranch: 'main',
     isSidechain: false,
     parentUuid: null,
-    sessionId,
+    sessionId: 'session-1',
     timestamp: '2026-01-01T00:00:00.000Z',
     userType: 'external',
     uuid: 'uuid-1',
@@ -280,10 +280,9 @@ describe('runLogSyncCycle', () => {
     writeFileSync(jsonlPath, '')
     insertSession(db, makeSession({ jsonlPath }))
     const send = vi.fn().mockImplementation((input: { content?: string }) => {
-      if (input.content === 'first line') {
-        return Promise.reject(new Error('discord API error'))
-      }
-      return Promise.resolve(undefined)
+      return input.content === 'first line'
+        ? Promise.reject(new Error('discord API error'))
+        : Promise.resolve(undefined)
     })
     const thread: DiscordThread = {
       send,
@@ -448,8 +447,9 @@ describe('runLogSyncCycle', () => {
       db,
       getThread: () => {
         threadFetchCount += 1
-        if (threadFetchCount === 1) return Promise.resolve(undefined)
-        return Promise.resolve(thread)
+        return threadFetchCount === 1
+          ? Promise.resolve(undefined)
+          : Promise.resolve(thread)
       },
       pollIntervalMs: 50,
     }

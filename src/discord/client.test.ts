@@ -24,7 +24,6 @@ function makeConfig(allowedUserIds: string[]): Config {
 
 function makeMessage(
   userId: string,
-  // eslint-disable-next-line unicorn/consistent-boolean-name -- mirrors discord.js's `Message.author.bot` field name
   bot: boolean
 ): OmitPartialGroupDMChannel<Message> {
   return {

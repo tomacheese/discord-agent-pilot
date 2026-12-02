@@ -30,8 +30,7 @@ export function createDiscordClient(
   })
 
   client.on('messageCreate', (message: Message) => {
-    if (message.author.bot) return
-    if (!isAllowedUser(message.author.id, config)) return
+    if (message.author.bot || !isAllowedUser(message.author.id, config)) return
     handlers.onAllowedMessage?.(message)
   })
 

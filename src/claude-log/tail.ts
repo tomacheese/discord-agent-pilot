@@ -105,13 +105,9 @@ export function createJsonlTailer(
     // times `check()` is called (e.g. rapid `fs.watch` events). Awaiting
     // would make `check()` itself async and return a promise per call,
     // losing that single shared serialization point.
-    processingChain = processingChain
-      // eslint-disable-next-line unicorn/prefer-await
-      .then(runCycle)
-      // eslint-disable-next-line unicorn/prefer-await
-      .catch((error: unknown) => {
-        console.error(`Failed to process tailed lines from ${filePath}:`, error)
-      })
+    processingChain = processingChain.then(runCycle).catch((error: unknown) => {
+      console.error(`Failed to process tailed lines from ${filePath}:`, error)
+    })
   }
 
   /** Starts the polling fallback (idempotent: no-ops if already polling). */
@@ -149,10 +145,11 @@ export function createJsonlTailer(
       isStopped = true
       watcher?.close()
       watcher = undefined
-      if (pollTimer) {
-        clearInterval(pollTimer)
-        pollTimer = undefined
+      if (!pollTimer) {
+        return
       }
+      clearInterval(pollTimer)
+      pollTimer = undefined
     },
     async flush(): Promise<void> {
       // Waits for any in-flight cycle on `processingChain` to finish, then

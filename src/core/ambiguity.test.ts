@@ -76,8 +76,8 @@ function makeFakeChannel() {
     ),
     // Mirrors discord.js's real Collector: stopping it fires its own 'end'
     // event with the given reason, same as the production code relies on.
-    stop: vi.fn((reason?: string) => {
-      endCallback?.(undefined, reason ?? 'user')
+    stop: vi.fn((reason = 'user') => {
+      endCallback?.(undefined, reason)
     }),
   }
   const message = {
