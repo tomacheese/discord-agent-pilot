@@ -12,3 +12,8 @@ allowBuilds:
 # plan/spec for Issue #19).
 minimumReleaseAgeExclude:
   - claude-code-jsonl-parser@0.1.0
+# @types/node 26 removed util.InspectOptionsStylized, which the declarations of
+# @sapphire/shapeshift@4 (transitive via discord.js) still import (TS2305).
+# Remove once @discordjs/builders supports shapeshift 5.
+overrides:
+  '@sapphire/shapeshift': ^5
