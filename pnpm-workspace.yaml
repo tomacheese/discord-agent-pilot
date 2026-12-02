@@ -16,4 +16,4 @@ minimumReleaseAgeExclude:
 # @sapphire/shapeshift@4 (transitive via discord.js) still import (TS2305).
 # Remove once @discordjs/builders supports shapeshift 5.
 overrides:
-  '@sapphire/shapeshift': 5.0.0
+  '@sapphire/shapeshift': 6.0.1
