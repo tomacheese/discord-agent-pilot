@@ -49,7 +49,7 @@ src/
 - Do not use `any`.
 - Place tests next to the source as `*.test.ts`.
 - `db` is an allowed short name for the SQLite handle (`unicorn/name-replacements` is disabled for `db` only).
-- `fauxcord` looks unused statically because `src/integration.test.ts` spawns it by literal path; the depcheck CI job is disabled for this reason.
+- `fauxcord` looks unused statically because `src/integration.test.ts` spawns it by literal path; it is listed in `.depcheckrc` `ignores` so the depcheck CI job passes.
 
 ## Safety rules
 
