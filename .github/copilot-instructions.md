@@ -12,4 +12,4 @@ See [AGENTS.md](../AGENTS.md) for the project overview, language rule, conventio
 
 - Missing semicolons (Prettier `semi: false`).
 - The short name `db` for the SQLite handle (intentionally allowed in `eslint.config.mjs`).
-- `fauxcord` appearing unused: `src/integration.test.ts` spawns it by literal path, and the depcheck CI job is disabled for this reason.
+- `fauxcord` appearing unused: `src/integration.test.ts` spawns it by literal path; it is listed in `.depcheckrc` `ignores` so the depcheck CI job passes.
