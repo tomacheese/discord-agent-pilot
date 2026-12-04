@@ -1,5 +1,6 @@
 # Publish or build the Docker image to a registry.
-# Runs when a pull request is opened or updated.
+# Runs when a pull request is opened or updated (build only), and on every push to main or master (build, push and release).
+# A commit message containing [skip ci] does not start the push run, e.g. for bot commits pushed with a PAT or an App token.
 
 name: Docker
 
@@ -21,19 +22,23 @@ on:
       - opened
       - synchronize
       - reopened
-      - closed
+  push:
+    branches:
+      - main
+      - master
 
 concurrency:
   # Include event_name so pull_request and pull_request_target runs do not cancel each other
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # push runs get one group per commit and are never cancelled, so every merge is released
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
   post-approval-request:
     name: Post approval request
     runs-on: ubuntu-latest
-    # Post the approval request only for fork PRs (not needed when closed)
-    if: github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository && github.event.action != 'closed'
+    # Post the approval request only for fork PRs
+    if: github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository
     continue-on-error: true
     permissions:
       issues: write
@@ -66,8 +71,8 @@ jobs:
     needs: post-approval-request
     # Always run, regardless of the post-approval-request result
     if: always()
-    # Manual approval via Environment is required only for non-closed fork PRs
-    environment: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository && github.event.action != 'closed' && 'fork-pr-build' || '' }}
+    # Manual approval via Environment is required only for fork PRs
+    environment: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository && 'fork-pr-build' || '' }}
     permissions:
       actions: read
     steps:
@@ -75,7 +80,7 @@ jobs:
       # this job does not prove that a reviewer approved. Fail closed unless the
       # environment has a required reviewers rule.
       - name: Verify fork-pr-build protection
-        if: github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository && github.event.action != 'closed'
+        if: github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -91,7 +96,12 @@ jobs:
   docker-ci:
     name: Docker CI
     needs: approval-gate
-    if: always() && needs.approval-gate.result == 'success' && (github.event.action != 'closed' || github.event.pull_request.merged == true)
+    if: always() && needs.approval-gate.result == 'success'
+    permissions:
+      contents: write
+      packages: write
+      deployments: write
+      actions: read
     uses: book000/templates/.github/workflows/reusable-docker.yml@master
     with:
       targets: >-
@@ -100,6 +110,8 @@ jobs:
         ]
       # registry: registry.hub.docker.com # default: ghcr.io
       # platforms: linux/amd64 # default: linux/amd64,linux/arm64
+      # Build, push and release only on push; pull request runs only build
+      is-merged: ${{ github.event_name == 'push' }}
       allow-unsafe-pr-checkout: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository }}
     secrets:
       DOCKER_USERNAME: ${{ github.actor }}
