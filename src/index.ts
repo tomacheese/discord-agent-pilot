@@ -1,30 +1,30 @@
 import type { ForumChannel, TextChannel } from 'discord.js'
-import { loadConfig } from './config/load'
-import { openRegistryDb as openRegistryDatabase } from './registry/db'
-import { createDiscordClient } from './discord/client'
-import { createParentChannel } from './discord/parent-channel'
-import { toAttachmentData } from './discord/attachment'
-import { AmbiguityTracker } from './core/ambiguity'
-import { ThreadStatusTracker } from './core/thread-status-tracker'
+import { loadConfig } from './config/load.js'
+import { openRegistryDb as openRegistryDatabase } from './registry/db.js'
+import { createDiscordClient } from './discord/client.js'
+import { createParentChannel } from './discord/parent-channel.js'
+import { toAttachmentData } from './discord/attachment.js'
+import { AmbiguityTracker } from './core/ambiguity.js'
+import { ThreadStatusTracker } from './core/thread-status-tracker.js'
 import {
   runDetectionCycle,
   type OrchestratorDependencies,
-} from './core/orchestrator'
+} from './core/orchestrator.js'
 import {
   runLogSyncCycle,
   type LogSyncDependencies,
   type SendInput,
-} from './core/log-sync-worker'
+} from './core/log-sync-worker.js'
 import {
   triggerInputDelivery,
   type InputDeliveryDependencies,
-} from './core/input-delivery-worker'
+} from './core/input-delivery-worker.js'
 import {
   findSessionIdsWithPendingInput,
   resetStaleSendingInputs,
-} from './registry/input-queue'
-import { handleAllowedMessage } from './core/allowed-message-handler'
-import { defaultExec, resolveTmuxSocketPath } from './tmux/list-sessions'
+} from './registry/input-queue.js'
+import { handleAllowedMessage } from './core/allowed-message-handler.js'
+import { defaultExec, resolveTmuxSocketPath } from './tmux/list-sessions.js'
 
 const configPath = process.env.CONFIG_PATH ?? './config.yaml'
 const config = loadConfig(configPath)
@@ -172,6 +172,16 @@ async function main(): Promise<void> {
   for (const sessionId of findSessionIdsWithPendingInput(database)) {
     triggerInputDelivery(inputDeliveryDependencies, sessionId)
   }
+}
+
+// `node` runs as PID 1 in the Docker image, and PID 1 ignores SIGTERM/SIGINT
+// unless a handler is registered, which would make `docker stop` wait for the
+// 10 s timeout and then SIGKILL the process. Close the database and exit.
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+  process.once(signal, () => {
+    database.close()
+    process.exit(0)
+  })
 }
 
 void main().catch((error: unknown) => {

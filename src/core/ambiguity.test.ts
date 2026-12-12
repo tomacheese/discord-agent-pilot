@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { Config } from '../config/schema'
-import type { SessionIdCandidate } from '../tmux/session-id-resolver'
+import type { Config } from '../config/schema.js'
+import type { SessionIdCandidate } from '../tmux/session-id-resolver.js'
 import {
   AmbiguityTracker,
   promptSessionIdSelection,
   type PromptChannel,
-} from './ambiguity'
+} from './ambiguity.js'
 
 function makeConfig(allowedUserIds: string[]): Config {
   return {

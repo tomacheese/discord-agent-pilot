@@ -7,7 +7,7 @@ import {
   readProcessCwd,
   readProcessEnviron,
   readProcessStartTicks,
-} from './proc'
+} from './proc.js'
 
 function makeFakeProcRoot(): string {
   return mkdtempSync(path.join(tmpdir(), 'dap-proc-'))

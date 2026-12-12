@@ -4,7 +4,7 @@ import type {
   ToolResultContentBlock,
   UserContentBlock,
 } from 'claude-code-jsonl-parser'
-import { formatAssistantEntry, formatUserEntry } from './format'
+import { formatAssistantEntry, formatUserEntry } from './format.js'
 
 describe('formatAssistantEntry', () => {
   it('converts a thinking block into a typing item', () => {

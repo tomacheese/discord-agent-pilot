@@ -3,7 +3,7 @@ import {
   buildFallbackThreadTitle,
   projectNameFromCwd,
   truncateThreadTitle,
-} from './thread-title'
+} from './thread-title.js'
 
 describe('projectNameFromCwd', () => {
   it('returns the last path segment', () => {

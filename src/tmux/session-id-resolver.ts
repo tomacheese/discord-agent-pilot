@@ -1,8 +1,8 @@
 import { readdir, readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
-import type { Config } from '../config/schema'
-import { readBootTimeEpochMs, readProcessStartTicks } from './proc'
+import type { Config } from '../config/schema.js'
+import { readBootTimeEpochMs, readProcessStartTicks } from './proc.js'
 
 /** A resolved sessionId paired with the absolute path of its JSONL file. */
 export interface SessionIdCandidate {

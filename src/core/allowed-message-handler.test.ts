@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
-import { openRegistryDb } from '../registry/db'
-import { insertSession, type SessionRow } from '../registry/sessions'
-import type { ExecFunction } from '../tmux/list-sessions'
-import type { InputDeliveryDependencies } from './input-delivery-worker'
-import { makeFakeProcRoot, writeFakeProcess } from '../test-utils/fake-proc'
-import { waitFor } from '../test-utils/wait-for'
-import { handleAllowedMessage } from './allowed-message-handler'
+import { openRegistryDb } from '../registry/db.js'
+import { insertSession, type SessionRow } from '../registry/sessions.js'
+import type { ExecFunction } from '../tmux/list-sessions.js'
+import type { InputDeliveryDependencies } from './input-delivery-worker.js'
+import { makeFakeProcRoot, writeFakeProcess } from '../test-utils/fake-proc.js'
+import { waitFor } from '../test-utils/wait-for.js'
+import { handleAllowedMessage } from './allowed-message-handler.js'
 
 function makeSessionRow(overrides: Partial<SessionRow> = {}): SessionRow {
   return {

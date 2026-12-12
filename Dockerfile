@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM ghcr.io/pnpm/pnpm:12.24.0-alpine AS pnpm
+FROM ghcr.io/pnpm/pnpm:12.28.0-alpine AS pnpm
 
 # ===== Stage 1: builder =====
 FROM node:26-alpine AS builder
@@ -17,8 +17,9 @@ RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 RUN pnpm install --frozen-lockfile
 
-COPY tsconfig.json ./
+COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
+RUN pnpm run build
 
 # ===== Stage 2: prod-deps =====
 FROM builder AS prod-deps
@@ -36,8 +37,7 @@ WORKDIR /app
 RUN apk add --no-cache tmux
 
 COPY --from=prod-deps /app/node_modules ./node_modules
-COPY --from=builder /app/src ./src
-COPY --from=builder /app/tsconfig.json ./tsconfig.json
+COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/package.json ./package.json
 
-CMD ["node_modules/.bin/tsx", "src/index.ts"]
+CMD ["node", "dist/index.js"]

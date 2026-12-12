@@ -1,4 +1,4 @@
-import type { ExecFunction } from './list-sessions'
+import type { ExecFunction } from './list-sessions.js'
 
 /**
  * Delivers `text` to the tmux pane identified by `paneTarget` (tmux's own

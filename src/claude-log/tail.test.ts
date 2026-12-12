@@ -9,7 +9,7 @@ import * as fsModule from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createJsonlTailer, type TailedLine } from './tail'
+import { createJsonlTailer, type TailedLine } from './tail.js'
 
 /**
  * Mocks the `node:fs` `watch` export so tests can force it to throw

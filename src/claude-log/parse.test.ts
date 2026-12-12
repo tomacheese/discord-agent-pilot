@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseJsonlLine } from './parse'
+import { parseJsonlLine } from './parse.js'
 
 describe('parseJsonlLine', () => {
   it('parses a single JSONL line by delegating to the library', () => {

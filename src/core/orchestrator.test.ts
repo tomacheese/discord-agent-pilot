@@ -1,50 +1,50 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
-import type { Config } from '../config/schema'
-import { openRegistryDb } from '../registry/db'
-import { insertPendingInput } from '../registry/input-queue'
+import type { Config } from '../config/schema.js'
+import { openRegistryDb } from '../registry/db.js'
+import { insertPendingInput } from '../registry/input-queue.js'
 import {
   findSessionById,
   insertSession,
   type SessionRow,
-} from '../registry/sessions'
-import { AmbiguityTracker } from './ambiguity'
+} from '../registry/sessions.js'
+import { AmbiguityTracker } from './ambiguity.js'
 import {
   runDetectionCycle,
   type OrchestratorDependencies,
-} from './orchestrator'
-import { ThreadStatusTracker } from './thread-status-tracker'
+} from './orchestrator.js'
+import { ThreadStatusTracker } from './thread-status-tracker.js'
 
-vi.mock('../tmux/list-sessions', () => ({
+vi.mock('../tmux/list-sessions.js', () => ({
   listAllTmuxPanes: vi.fn(),
 }))
-vi.mock('../tmux/process-tree', () => ({
+vi.mock('../tmux/process-tree.js', () => ({
   findClaudeProcessPid: vi.fn(),
   isClaudeProcessIdentityAlive: vi.fn(),
 }))
-vi.mock('../tmux/proc', () => ({
+vi.mock('../tmux/proc.js', () => ({
   readProcessCwd: vi.fn(),
   readProcessEnviron: vi.fn(),
   readProcessStartTicks: vi.fn(),
 }))
-vi.mock('../tmux/session-id-resolver', () => ({
+vi.mock('../tmux/session-id-resolver.js', () => ({
   resolveContainerConfigDirectory: vi.fn(),
   resolveSessionId: vi.fn(),
 }))
 
-import { listAllTmuxPanes } from '../tmux/list-sessions'
+import { listAllTmuxPanes } from '../tmux/list-sessions.js'
 import {
   findClaudeProcessPid,
   isClaudeProcessIdentityAlive,
-} from '../tmux/process-tree'
+} from '../tmux/process-tree.js'
 import {
   readProcessCwd,
   readProcessEnviron,
   readProcessStartTicks,
-} from '../tmux/proc'
+} from '../tmux/proc.js'
 import {
   resolveContainerConfigDirectory,
   resolveSessionId,
-} from '../tmux/session-id-resolver'
+} from '../tmux/session-id-resolver.js'
 
 function makeConfig(): Config {
   return {

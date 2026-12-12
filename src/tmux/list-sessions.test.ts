@@ -6,7 +6,7 @@ import {
   listAllTmuxPanes,
   resolveTmuxSocketPath,
   type ExecFunction,
-} from './list-sessions'
+} from './list-sessions.js'
 
 describe('listAllTmuxPanes', () => {
   it('parses session name, pane id, and pid per line', async () => {

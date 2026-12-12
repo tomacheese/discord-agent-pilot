@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { openRegistryDb } from './db'
-import { insertSession, type SessionRow } from './sessions'
+import { openRegistryDb } from './db.js'
+import { insertSession, type SessionRow } from './sessions.js'
 import {
   failPendingInputs,
   findOldestPendingInput,
@@ -8,7 +8,7 @@ import {
   insertPendingInput,
   resetStaleSendingInputs,
   updateInputQueueState,
-} from './input-queue'
+} from './input-queue.js'
 
 function makeSessionRow(overrides: Partial<SessionRow> = {}): SessionRow {
   return {

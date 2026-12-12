@@ -10,7 +10,7 @@ A Discord bot that monitors and controls Claude Code running in tmux through Dis
 
 ## Tech stack
 
-- Node.js 24 + TypeScript (ES2024, bundler resolution), pnpm
+- Node.js 24 + TypeScript (ES2024, NodeNext module resolution), pnpm
 - discord.js 14
 - SQLite (`better-sqlite3`) with hand-written migrations (`src/registry/migrations/NNN_*.sql`)
 - Config: YAML (`yaml`) validated with zod
@@ -21,7 +21,8 @@ A Discord bot that monitors and controls Claude Code running in tmux through Dis
 
 ```bash
 pnpm dev      # tsx watch with hot reload
-pnpm start    # run via tsx (no compile step)
+pnpm build    # compile TypeScript to dist/ (tsc) and copy the SQL migrations
+pnpm start    # run the built output: node dist/index.js (run pnpm build first)
 pnpm test     # vitest run
 pnpm lint     # tsc --noEmit + eslint + prettier --check
 pnpm fix      # eslint --fix + prettier --write
@@ -50,6 +51,8 @@ src/
 - Place tests next to the source as `*.test.ts`.
 - `db` is an allowed short name for the SQLite handle (`unicorn/name-replacements` is disabled for `db` only).
 - `fauxcord` looks unused statically because `src/integration.test.ts` spawns it by literal path; it is listed in `.depcheckrc` `ignores` so the depcheck CI job passes.
+- Relative imports in `src/` must use explicit `.js` extensions (e.g. `./config/load.js`); `module`/`moduleResolution` is NodeNext, and `tsc` fails with TS2835 otherwise.
+- Tests and `test-utils` are excluded from the production build via `tsconfig.build.json`.
 
 ## Safety rules
 

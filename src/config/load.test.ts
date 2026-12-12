@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { loadConfig } from './load'
+import { loadConfig } from './load.js'
 
 const VALID_YAML = `
 guildId: "123456789012345678"

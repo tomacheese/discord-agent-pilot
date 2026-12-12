@@ -1,4 +1,4 @@
-import type { PostItem } from '../claude-log/format'
+import type { PostItem } from '../claude-log/format.js'
 
 const ACTION_SUMMARY_MAX_LENGTH = 100
 const STATUS_CONTENT_MAX_LENGTH = 300

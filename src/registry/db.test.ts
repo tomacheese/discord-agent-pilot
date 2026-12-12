@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { openRegistryDb } from './db'
+import { openRegistryDb } from './db.js'
 
 describe('openRegistryDb', () => {
   it('creates the sessions table', () => {

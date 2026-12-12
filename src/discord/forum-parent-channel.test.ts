@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { ForumChannel } from 'discord.js'
-import { ForumParentChannel } from './forum-parent-channel'
+import { ForumParentChannel } from './forum-parent-channel.js'
 
 describe('ForumParentChannel.archiveThread', () => {
   it('fetches the thread by id and archives it', async () => {

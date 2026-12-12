@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { SessionRow } from '../registry/sessions'
-import { makeFakeProcRoot, writeFakeProcess } from '../test-utils/fake-proc'
-import { isSessionProcessAlive } from './session-liveness'
+import type { SessionRow } from '../registry/sessions.js'
+import { makeFakeProcRoot, writeFakeProcess } from '../test-utils/fake-proc.js'
+import { isSessionProcessAlive } from './session-liveness.js'
 
 function makeSessionRow(overrides: Partial<SessionRow> = {}): SessionRow {
   return {

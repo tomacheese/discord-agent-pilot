@@ -1,6 +1,6 @@
 import { Client, GatewayIntentBits, type Message } from 'discord.js'
-import type { Config } from '../config/schema'
-import { isAllowedUser } from './permissions'
+import type { Config } from '../config/schema.js'
+import { isAllowedUser } from './permissions.js'
 
 /**
  * Handlers a caller can register on the client created by `createDiscordClient`.

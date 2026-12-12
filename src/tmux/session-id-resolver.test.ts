@@ -10,12 +10,12 @@ import {
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { Config } from '../config/schema'
+import type { Config } from '../config/schema.js'
 import {
   findLatestJsonlForSessionId,
   resolveContainerConfigDirectory,
   resolveSessionId,
-} from './session-id-resolver'
+} from './session-id-resolver.js'
 
 function makeConfig(): Config {
   return {

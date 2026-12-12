@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { ExecFunction } from './list-sessions'
-import { sendTextToPane } from './send'
+import type { ExecFunction } from './list-sessions.js'
+import { sendTextToPane } from './send.js'
 
 describe('sendTextToPane', () => {
   it('sets the buffer, pastes with bracketed paste, and submits with Enter, in order', async () => {
