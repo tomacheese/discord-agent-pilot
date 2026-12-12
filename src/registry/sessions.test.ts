@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { openRegistryDb } from './db.js'
+import { openRegistryDb } from './db'
 import {
   findOpenSessions,
   findSessionById,
@@ -14,7 +14,7 @@ import {
   updateLastActionSummary,
   updateThreadNameSource,
   type SessionRow,
-} from './sessions.js'
+} from './sessions'
 
 function makeRow(overrides: Partial<SessionRow> = {}): SessionRow {
   return {

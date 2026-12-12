@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { toAttachmentData } from './attachment.js'
+import { toAttachmentData } from './attachment'
 
 describe('toAttachmentData', () => {
   it('converts a string into a Buffer instead of passing it through', () => {

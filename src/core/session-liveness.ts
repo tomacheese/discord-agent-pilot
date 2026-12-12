@@ -1,8 +1,8 @@
-import type { SessionRow } from '../registry/sessions.js'
+import type { SessionRow } from '../registry/sessions'
 import {
   findClaudeProcessPid,
   isClaudeProcessIdentityAlive,
-} from '../tmux/process-tree.js'
+} from '../tmux/process-tree'
 
 /**
  * Returns whether the Claude Code process `session` is bound to is still

@@ -3,13 +3,13 @@ import { mkdir, rm, utimes } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { openRegistryDb } from '../registry/db.js'
-import { insertSession, type SessionRow } from '../registry/sessions.js'
+import { openRegistryDb } from '../registry/db'
+import { insertSession, type SessionRow } from '../registry/sessions'
 import {
   runLogSyncCycle,
   type DiscordThread,
   type LogSyncDependencies,
-} from './log-sync-worker.js'
+} from './log-sync-worker'
 
 /** Waits until `isConditionMet()` is true or `timeoutMs` elapses, polling every 20ms. */
 async function waitFor(

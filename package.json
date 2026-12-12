@@ -3,7 +3,6 @@
   "version": "0.0.0",
   "description": "A Discord bot that monitors and controls Claude Code running in tmux via Discord threads",
   "private": true,
-  "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.build.json && cp -r src/registry/migrations dist/registry/",
     "start": "node dist/index.js",

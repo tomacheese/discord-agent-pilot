@@ -1,12 +1,10 @@
 import Database from 'better-sqlite3'
 import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const MIGRATIONS_DIR = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  'migrations'
-)
+// CommonJS output: __dirname is the supported way to locate sibling files
+// eslint-disable-next-line unicorn/prefer-module
+const MIGRATIONS_DIR = path.join(__dirname, 'migrations')
 
 /**
  * Extracts the numeric `NNN` prefix from a `migrations/NNN_*.sql` filename,

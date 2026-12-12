@@ -1,18 +1,18 @@
 import { describe, expect, it, vi } from 'vitest'
-import { openRegistryDb } from '../registry/db.js'
+import { openRegistryDb } from '../registry/db'
 import {
   insertSession,
   markSessionClosed,
   type SessionRow,
-} from '../registry/sessions.js'
-import { insertPendingInput } from '../registry/input-queue.js'
-import type { ExecFunction } from '../tmux/list-sessions.js'
-import { makeFakeProcRoot, writeFakeProcess } from '../test-utils/fake-proc.js'
-import { waitFor } from '../test-utils/wait-for.js'
+} from '../registry/sessions'
+import { insertPendingInput } from '../registry/input-queue'
+import type { ExecFunction } from '../tmux/list-sessions'
+import { makeFakeProcRoot, writeFakeProcess } from '../test-utils/fake-proc'
+import { waitFor } from '../test-utils/wait-for'
 import {
   triggerInputDelivery,
   type InputDeliveryDependencies,
-} from './input-delivery-worker.js'
+} from './input-delivery-worker'
 
 function makeSessionRow(overrides: Partial<SessionRow> = {}): SessionRow {
   return {

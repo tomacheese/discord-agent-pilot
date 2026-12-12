@@ -2,11 +2,11 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { makeFakeProcRoot, writeFakeProcess } from '../test-utils/fake-proc.js'
+import { makeFakeProcRoot, writeFakeProcess } from '../test-utils/fake-proc'
 import {
   findClaudeProcessPid,
   isClaudeProcessIdentityAlive,
-} from './process-tree.js'
+} from './process-tree'
 
 function makeProc(
   procRoot: string,

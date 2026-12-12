@@ -1,50 +1,50 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
-import type { Config } from '../config/schema.js'
-import { openRegistryDb } from '../registry/db.js'
-import { insertPendingInput } from '../registry/input-queue.js'
+import type { Config } from '../config/schema'
+import { openRegistryDb } from '../registry/db'
+import { insertPendingInput } from '../registry/input-queue'
 import {
   findSessionById,
   insertSession,
   type SessionRow,
-} from '../registry/sessions.js'
-import { AmbiguityTracker } from './ambiguity.js'
+} from '../registry/sessions'
+import { AmbiguityTracker } from './ambiguity'
 import {
   runDetectionCycle,
   type OrchestratorDependencies,
-} from './orchestrator.js'
-import { ThreadStatusTracker } from './thread-status-tracker.js'
+} from './orchestrator'
+import { ThreadStatusTracker } from './thread-status-tracker'
 
-vi.mock('../tmux/list-sessions.js', () => ({
+vi.mock('../tmux/list-sessions', () => ({
   listAllTmuxPanes: vi.fn(),
 }))
-vi.mock('../tmux/process-tree.js', () => ({
+vi.mock('../tmux/process-tree', () => ({
   findClaudeProcessPid: vi.fn(),
   isClaudeProcessIdentityAlive: vi.fn(),
 }))
-vi.mock('../tmux/proc.js', () => ({
+vi.mock('../tmux/proc', () => ({
   readProcessCwd: vi.fn(),
   readProcessEnviron: vi.fn(),
   readProcessStartTicks: vi.fn(),
 }))
-vi.mock('../tmux/session-id-resolver.js', () => ({
+vi.mock('../tmux/session-id-resolver', () => ({
   resolveContainerConfigDirectory: vi.fn(),
   resolveSessionId: vi.fn(),
 }))
 
-import { listAllTmuxPanes } from '../tmux/list-sessions.js'
+import { listAllTmuxPanes } from '../tmux/list-sessions'
 import {
   findClaudeProcessPid,
   isClaudeProcessIdentityAlive,
-} from '../tmux/process-tree.js'
+} from '../tmux/process-tree'
 import {
   readProcessCwd,
   readProcessEnviron,
   readProcessStartTicks,
-} from '../tmux/proc.js'
+} from '../tmux/proc'
 import {
   resolveContainerConfigDirectory,
   resolveSessionId,
-} from '../tmux/session-id-resolver.js'
+} from '../tmux/session-id-resolver'
 
 function makeConfig(): Config {
   return {

@@ -2,11 +2,11 @@ import type Database from 'better-sqlite3'
 import {
   findOldestPendingInput,
   updateInputQueueState,
-} from '../registry/input-queue.js'
-import { findSessionById, hasTmuxPane } from '../registry/sessions.js'
-import { sendTextToPane } from '../tmux/send.js'
-import type { ExecFunction } from '../tmux/list-sessions.js'
-import { isSessionProcessAlive } from './session-liveness.js'
+} from '../registry/input-queue'
+import { findSessionById, hasTmuxPane } from '../registry/sessions'
+import { sendTextToPane } from '../tmux/send'
+import type { ExecFunction } from '../tmux/list-sessions'
+import { isSessionProcessAlive } from './session-liveness'
 
 /** External dependencies `triggerInputDelivery` needs, injected for testability. */
 export interface InputDeliveryDependencies {

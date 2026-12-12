@@ -1,9 +1,9 @@
-import { findSessionByThreadId } from '../registry/sessions.js'
-import { insertPendingInput } from '../registry/input-queue.js'
+import { findSessionByThreadId } from '../registry/sessions'
+import { insertPendingInput } from '../registry/input-queue'
 import {
   triggerInputDelivery,
   type InputDeliveryDependencies,
-} from './input-delivery-worker.js'
+} from './input-delivery-worker'
 
 /**
  * Handles one incoming Discord message from an allowed user in a session

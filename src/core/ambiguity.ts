@@ -1,7 +1,7 @@
 import { ActionRowBuilder, StringSelectMenuBuilder } from 'discord.js'
-import type { Config } from '../config/schema.js'
-import { isAllowedUser } from '../discord/permissions.js'
-import type { SessionIdCandidate } from '../tmux/session-id-resolver.js'
+import type { Config } from '../config/schema'
+import { isAllowedUser } from '../discord/permissions'
+import type { SessionIdCandidate } from '../tmux/session-id-resolver'
 
 /** How long to wait for a human to resolve an ambiguous sessionId prompt before giving up. */
 const AMBIGUITY_PROMPT_TIMEOUT_MS = 5 * 60 * 1000

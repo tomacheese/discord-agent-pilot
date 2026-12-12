@@ -1,30 +1,30 @@
 import type { ForumChannel, TextChannel } from 'discord.js'
-import { loadConfig } from './config/load.js'
-import { openRegistryDb as openRegistryDatabase } from './registry/db.js'
-import { createDiscordClient } from './discord/client.js'
-import { createParentChannel } from './discord/parent-channel.js'
-import { toAttachmentData } from './discord/attachment.js'
-import { AmbiguityTracker } from './core/ambiguity.js'
-import { ThreadStatusTracker } from './core/thread-status-tracker.js'
+import { loadConfig } from './config/load'
+import { openRegistryDb as openRegistryDatabase } from './registry/db'
+import { createDiscordClient } from './discord/client'
+import { createParentChannel } from './discord/parent-channel'
+import { toAttachmentData } from './discord/attachment'
+import { AmbiguityTracker } from './core/ambiguity'
+import { ThreadStatusTracker } from './core/thread-status-tracker'
 import {
   runDetectionCycle,
   type OrchestratorDependencies,
-} from './core/orchestrator.js'
+} from './core/orchestrator'
 import {
   runLogSyncCycle,
   type LogSyncDependencies,
   type SendInput,
-} from './core/log-sync-worker.js'
+} from './core/log-sync-worker'
 import {
   triggerInputDelivery,
   type InputDeliveryDependencies,
-} from './core/input-delivery-worker.js'
+} from './core/input-delivery-worker'
 import {
   findSessionIdsWithPendingInput,
   resetStaleSendingInputs,
-} from './registry/input-queue.js'
-import { handleAllowedMessage } from './core/allowed-message-handler.js'
-import { defaultExec, resolveTmuxSocketPath } from './tmux/list-sessions.js'
+} from './registry/input-queue'
+import { handleAllowedMessage } from './core/allowed-message-handler'
+import { defaultExec, resolveTmuxSocketPath } from './tmux/list-sessions'
 
 const configPath = process.env.CONFIG_PATH ?? './config.yaml'
 const config = loadConfig(configPath)

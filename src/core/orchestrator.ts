@@ -1,9 +1,9 @@
 import type Database from 'better-sqlite3'
-import type { Config } from '../config/schema.js'
-import type { ParentChannel } from '../discord/parent-channel.js'
-import { buildFallbackThreadTitle } from '../discord/thread-title.js'
-import { formatThreadStatus } from '../discord/thread-status.js'
-import { failPendingInputs } from '../registry/input-queue.js'
+import type { Config } from '../config/schema'
+import type { ParentChannel } from '../discord/parent-channel'
+import { buildFallbackThreadTitle } from '../discord/thread-title'
+import { formatThreadStatus } from '../discord/thread-status'
+import { failPendingInputs } from '../registry/input-queue'
 import {
   findOpenSessions,
   findOpenSessionsByPaneId,
@@ -13,31 +13,31 @@ import {
   rebindSession,
   type SessionBinding,
   type SessionRow,
-} from '../registry/sessions.js'
-import { listAllTmuxPanes } from '../tmux/list-sessions.js'
+} from '../registry/sessions'
+import { listAllTmuxPanes } from '../tmux/list-sessions'
 import {
   readProcessCwd,
   readProcessEnviron,
   readProcessStartTicks,
-} from '../tmux/proc.js'
+} from '../tmux/proc'
 import {
   findClaudeProcessPid,
   isClaudeProcessIdentityAlive,
-} from '../tmux/process-tree.js'
+} from '../tmux/process-tree'
 import {
   resolveContainerConfigDirectory,
   resolveSessionId,
-} from '../tmux/session-id-resolver.js'
+} from '../tmux/session-id-resolver'
 import {
   AmbiguityTracker,
   promptSessionIdSelection,
   type PromptChannel,
-} from './ambiguity.js'
-import { isSessionProcessAlive } from './session-liveness.js'
+} from './ambiguity'
+import { isSessionProcessAlive } from './session-liveness'
 import {
   THREAD_STATUS_MIN_INTERVAL_MS,
   ThreadStatusTracker,
-} from './thread-status-tracker.js'
+} from './thread-status-tracker'
 
 /** External collaborators `runDetectionCycle` needs, injected for testability. */
 export interface OrchestratorDependencies {

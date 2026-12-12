@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const read = (relativePath: string): string =>
-  readFileSync(new URL(relativePath, import.meta.url), 'utf8')
+  // eslint-disable-next-line unicorn/prefer-module
+  readFileSync(path.join(__dirname, relativePath), 'utf8')
 
 describe('pnpm version', () => {
   it('uses the same pnpm version in the Dockerfile image tag and packageManager', () => {

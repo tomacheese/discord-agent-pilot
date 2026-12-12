@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { readProcessStartTicks } from './proc.js'
+import { readProcessStartTicks } from './proc'
 
 /**
  * Reads the immediate child pids of `pid` via

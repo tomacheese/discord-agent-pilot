@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatThreadStatus, summarizePostItems } from './thread-status.js'
+import { formatThreadStatus, summarizePostItems } from './thread-status'
 
 describe('summarizePostItems', () => {
   it('returns the last text of the last messages item', () => {

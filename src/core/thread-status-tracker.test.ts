@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   THREAD_STATUS_MIN_INTERVAL_MS,
   ThreadStatusTracker,
-} from './thread-status-tracker.js'
+} from './thread-status-tracker'
 
 describe('ThreadStatusTracker', () => {
   it('returns true on the first call for a thread', () => {

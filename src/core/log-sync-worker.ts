@@ -1,22 +1,22 @@
 import type Database from 'better-sqlite3'
 import path from 'node:path'
 import { open } from 'node:fs/promises'
-import { parseJsonlLine } from '../claude-log/parse.js'
+import { parseJsonlLine } from '../claude-log/parse'
 import {
   formatAssistantEntry,
   formatUserEntry,
   type PostItem,
-} from '../claude-log/format.js'
-import { createJsonlTailer, type JsonlTailer } from '../claude-log/tail.js'
+} from '../claude-log/format'
+import { createJsonlTailer, type JsonlTailer } from '../claude-log/tail'
 import {
   updateJsonlPath,
   updateLastActionSummary,
   updateThreadNameSource,
   type ThreadNameSource,
-} from '../registry/sessions.js'
-import { findLatestJsonlForSessionId } from '../tmux/session-id-resolver.js'
-import { truncateThreadTitle } from '../discord/thread-title.js'
-import { summarizePostItems } from '../discord/thread-status.js'
+} from '../registry/sessions'
+import { findLatestJsonlForSessionId } from '../tmux/session-id-resolver'
+import { truncateThreadTitle } from '../discord/thread-title'
+import { summarizePostItems } from '../discord/thread-status'
 
 /**
  * A single Discord post: plain text and/or file attachments. The union
