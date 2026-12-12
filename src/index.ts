@@ -174,6 +174,16 @@ async function main(): Promise<void> {
   }
 }
 
+// `node` runs as PID 1 in the Docker image, and PID 1 ignores SIGTERM/SIGINT
+// unless a handler is registered, which would make `docker stop` wait for the
+// 10 s timeout and then SIGKILL the process. Close the database and exit.
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+  process.once(signal, () => {
+    database.close()
+    process.exit(0)
+  })
+}
+
 void main().catch((error: unknown) => {
   console.error('Fatal error while starting the orchestrator:', error)
   // eslint-disable-next-line unicorn/no-process-exit

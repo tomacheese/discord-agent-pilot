@@ -7,8 +7,17 @@ A Discord bot that monitors and controls Claude Code running in tmux through Dis
 ```bash
 pnpm install
 cp config.example.yaml config.yaml   # edit the values for your environment
-pnpm dev
+pnpm dev      # development: tsx watch with hot reload
 ```
+
+To run the compiled output instead (as production does):
+
+```bash
+pnpm build    # compile to dist/
+pnpm start    # node dist/index.js
+```
+
+The Docker image builds with `tsc` and runs the compiled output (`node dist/index.js`).
 
 The Discord token is read from `discordToken` in `config.yaml`, or from the `DISCORD_TOKEN` environment variable when it is omitted.
 
