@@ -192,8 +192,8 @@ importers:
         specifier: 13.2.0
         version: 13.2.0
       claude-code-jsonl-parser:
-        specifier: 0.1.4
-        version: 0.1.4
+        specifier: 0.1.5
+        version: 0.1.5
       discord.js:
         specifier: 14.29.0
         version: 14.29.0
@@ -870,8 +870,8 @@ packages:
     resolution: {integrity: sha512-d1uM8k5UZEyPza1n/MG3ko8nKupKN0KJpFsipgPcgaCCvV+IqIfJ+NzTjetlLM+UcXZx3+cLrNr76+eAO7G1Mw==}
     engines: {node: '>=8'}
 
-  claude-code-jsonl-parser@0.1.4:
-    resolution: {integrity: sha512-EsPGoUAkhRF6vzYcAx5r/rj7yvUiqiTnErQy/IwfM/UsVn28X5rsJMS/6r9Jm4u7n/yFjEiAQQsEhpX6A8n4MA==}
+  claude-code-jsonl-parser@0.1.5:
+    resolution: {integrity: sha512-qnkJQBZY/a4urU+UqvTzdl6IwPYEg1jDKWE5+0CvPZxLt3URSHFG4O6cj75XQAW+LwSCpcPb6oEsb3dNtindEw==}
 
   core-js-compat@3.52.0:
     resolution: {integrity: sha512-Lms1atqlfKPJyc4eB3hMYNoRUWBa8lyg2TyZwff2NdnGTLciuOLpJfnvaurfb/5L3pZDiqiXvJ6VHj2SQhVUuw==}
@@ -2307,7 +2307,7 @@ snapshots:
 
   ci-info@4.5.0: {}
 
-  claude-code-jsonl-parser@0.1.4: {}
+  claude-code-jsonl-parser@0.1.5: {}
 
   core-js-compat@3.52.0:
     dependencies:
